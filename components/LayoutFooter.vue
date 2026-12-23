@@ -1,7 +1,7 @@
 <template>
   <footer class="bg-black pb-10 pt-10">
     <p
-      class="text-center text-white text-sm font-bold leading-relaxed whitespace-no-wrap uppercase"
+      class="text-center text-white text-sm font-bold leading-relaxed whitespace-nowrap uppercase"
     >
       Copyright © 2020 NUXT SMAPLE SITE DEMO
     </p>

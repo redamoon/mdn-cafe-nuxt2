@@ -13,7 +13,9 @@ export default {
 <style scoped>
 .wrapper {
   padding-top: 80px;
-  @media (min-width: 768px) {
+}
+@media (min-width: 768px) {
+  .wrapper {
     padding-top: 0;
   }
 }

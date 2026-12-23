@@ -1,7 +1,7 @@
 <template>
   <div>
-    <layout-header />
-    <nuxt />
-    <layout-footer />
+    <LayoutHeader />
+    <slot />
+    <LayoutFooter />
   </div>
 </template>
