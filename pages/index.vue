@@ -1,13 +1,13 @@
 <template>
-  <layout-wrapper>
-    <layout-visual
+  <LayoutWrapper>
+    <LayoutVisual
       title="NUXT SMAPLE SITE DEMO"
       message="お知らせやメニューをmicroCMSを導入したDEMOサイトになります。"
     />
     <div class="w-full md:max-w-3xl mx-auto pt-20 px-6 md:px-0">
-      <base-heading> MdN Cafeのおすすめメニュー </base-heading>
+      <BaseHeading> MdN Cafeのおすすめメニュー </BaseHeading>
       <div class="flex flex-wrap justify-between mb-20 md:mb-0">
-        <layout-menu-list
+        <LayoutMenuList
           v-for="(item, index) in menuItems"
           :key="index"
           :image="item.image"
@@ -23,16 +23,16 @@
         />
       </div>
       <div class="mx-auto mb-20 text-center">
-        <nuxt-link
+        <NuxtLink
           class="font-semibold md:text-lg xl:text-base px-4 md:px-5 xl:px-4 py-3 md:py-4 xl:py-3 leading-tight shadow-md rounded-lg bg-white hover:bg-gray-200 text-gray-800"
           to="/menu"
         >
           メニューの一覧
-        </nuxt-link>
+        </NuxtLink>
       </div>
-      <base-heading> MdN Cafeのお知らせ </base-heading>
+      <BaseHeading> MdN Cafeのお知らせ </BaseHeading>
       <div class="mb-20">
-        <layout-information-list
+        <LayoutInformationList
           v-for="(item, index) in infoItems"
           :id="item.id"
           :key="index"
@@ -41,35 +41,27 @@
         />
       </div>
       <div class="mx-auto mb-20 text-center">
-        <nuxt-link
+        <NuxtLink
           class="font-semibold md:text-lg xl:text-base px-4 md:px-5 xl:px-4 py-3 md:py-4 xl:py-3 leading-tight shadow-md rounded-lg bg-white hover:bg-gray-200 text-gray-800"
           to="/information"
         >
           お知らせの一覧
-        </nuxt-link>
+        </NuxtLink>
       </div>
     </div>
-  </layout-wrapper>
+  </LayoutWrapper>
 </template>
 
-<script>
-import axios from 'axios'
+<script setup>
+const { get } = useMicroCMS()
 
-export default {
-  async asyncData() {
-    const info = await axios.get(`${process.env.API_URL}/information`, {
-      headers: { 'X-API-KEY': process.env.API_KEY },
-    })
-    const menu = await axios.get(
-      `${process.env.API_URL}/menu?limit=3&filters=flag[equals]true`,
-      {
-        headers: { 'X-API-KEY': process.env.API_KEY },
-      }
-    )
-    return {
-      infoItems: info.data.contents,
-      menuItems: menu.data.contents,
-    }
-  },
-}
+const { data: infoItems } = await useAsyncData('home-info', async () => {
+  const res = await get('/information')
+  return res?.contents ?? []
+})
+
+const { data: menuItems } = await useAsyncData('home-menu', async () => {
+  const res = await get('/menu?limit=3&filters=flag[equals]true')
+  return res?.contents ?? []
+})
 </script>

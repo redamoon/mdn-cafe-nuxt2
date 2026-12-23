@@ -6,7 +6,7 @@
       >
         <h1>
           <a
-            class="text-white text-sm font-bold leading-relaxed inline-block mr-4 py-2 whitespace-no-wrap"
+            class="text-white text-sm font-bold leading-relaxed inline-block mr-4 py-2 whitespace-nowrap"
             href="/"
           >
             MdN Cafe

@@ -2,18 +2,20 @@
   <div
     class="bg-teal-100 border-t-4 border-teal-500 rounded-b text-teal-900 shadow-md mb-5"
   >
-    <nuxt-link :to="'/information/' + id" class="block px-4 py-3">
+    <NuxtLink :to="'/information/' + id" class="block px-4 py-3">
       <time class="text-gray-700 text-base mb-1 block md:w-1/6">
-        {{ date | formatDate }}
+        {{ formatDate(date) }}
       </time>
       <div class="md:w-10/12">
         {{ title }}
       </div>
-    </nuxt-link>
+    </NuxtLink>
   </div>
 </template>
 
 <script>
+import { formatDate } from '~/utils/formatDate'
+
 export default {
   name: 'LayoutInformationList',
   props: {
@@ -29,6 +31,9 @@ export default {
       type: String,
       required: true,
     },
+  },
+  methods: {
+    formatDate,
   },
 }
 </script>

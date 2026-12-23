@@ -1,13 +1,13 @@
 <template>
-  <layout-wrapper>
-    <layout-visual
+  <LayoutWrapper>
+    <LayoutVisual
       title="Information"
       :height="40"
       visual="visual-information"
     />
     <div class="w-full md:max-w-3xl mx-auto pt-20">
       <div class="mb-20">
-        <layout-information-list
+        <LayoutInformationList
           v-for="(item, index) in items"
           :id="item.id"
           :key="index"
@@ -15,21 +15,16 @@
           :title="item.title"
         />
       </div>
-      <base-button name="トップへ戻る" link="/" />
+      <BaseButton name="トップへ戻る" link="/" />
     </div>
-  </layout-wrapper>
+  </LayoutWrapper>
 </template>
 
-<script>
-import axios from 'axios'
-export default {
-  async asyncData() {
-    const { data } = await axios.get(`${process.env.API_URL}/information`, {
-      headers: { 'X-API-KEY': process.env.API_KEY },
-    })
-    return {
-      items: data.contents,
-    }
-  },
-}
+<script setup>
+const { get } = useMicroCMS()
+
+const { data: items } = await useAsyncData('information-list', async () => {
+  const res = await get('/information')
+  return res?.contents ?? []
+})
 </script>

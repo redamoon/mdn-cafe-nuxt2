@@ -1,6 +1,6 @@
 <template>
-  <layout-wrapper>
-    <layout-visual title="Concept" :height="40" visual="visual-concept" />
+  <LayoutWrapper>
+    <LayoutVisual title="Concept" :height="40" visual="visual-concept" />
     <div class="container w-full mx-auto pt-20 pb-20 px-6 md:px-0">
       <h3 class="text-2xl text-red-800 font-extrabold mb-5 text-center">
         打ち合わせやリモートワークができるちょっとした空間
@@ -24,7 +24,7 @@
           </p>
         </div>
       </div>
-      <base-button name="トップへ戻る" link="/" />
+      <BaseButton name="トップへ戻る" link="/" />
     </div>
-  </layout-wrapper>
+  </LayoutWrapper>
 </template>

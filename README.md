@@ -1,5 +1,7 @@
 # mdn-cafe
 
+Nuxt 4 static demo. Requires Node.js 22.22.3 or later.
+
 ## Build Setup
 
 ```bash
@@ -17,4 +19,4 @@ $ npm run start
 $ npm run generate
 ```
 
-For detailed explanation on how things work, check out [Nuxt.js docs](https://nuxtjs.org).
+For detailed explanation on how things work, check out [Nuxt docs](https://nuxt.com).
